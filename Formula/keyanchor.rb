@@ -1,8 +1,8 @@
 class Keyanchor < Formula
   desc "Bind your SSH identity key to a post-quantum key, anchored in Bitcoin"
   homepage "https://github.com/JustaRsearchGuy/keyanchor"
-  url "https://github.com/JustaRsearchGuy/keyanchor/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "1b02e7461aec9cb62f1401119cd5bb2cf17c6f7908683be1ed25c28d1640b681"
+  url "https://github.com/JustaRsearchGuy/keyanchor/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "34168b1228f4df4816b8129fd8312768344176a0eccd738cdd80a81f8388b153"
   license "Apache-2.0"
 
   depends_on "python@3.13"
@@ -23,13 +23,18 @@ class Keyanchor < Formula
     (fish_completion/"keyanchor.fish").write fish
     (fish_completion/"ka.fish").write fish
     (zsh_completion/"_keyanchor").write Utils.safe_popen_read(bin/"keyanchor", "completions", "zsh")  # covers ka
+    if OS.mac?
+      # Touch ID unlock (`keyanchor unlock on`): a small Swift helper, Apple frameworks only, no Developer ID needed.
+      system "swift", "build", "-c", "release", "--disable-sandbox", "--package-path", "macos/unlock"
+      bin.install "macos/unlock/.build/release/keyanchor-unlock"
+    end
   end
 
   def caveats
     <<~EOS
       keyanchor needs OpenSSH 10.6 or newer for post-quantum keys. Install it next to the system one:
         brew install openssh && brew unlink openssh
-      Then just run: keyanchor   (or the short name: ka)
+      Then just run: keyanchor   (or the short name: ka). On a Mac: keyanchor unlock on  (Touch ID)
     EOS
   end
 
@@ -37,5 +42,6 @@ class Keyanchor < Formula
     assert_match version.to_s, shell_output("#{bin}/keyanchor --version")
     assert_match "guided setup", shell_output("#{bin}/keyanchor --help")
     assert_match version.to_s, shell_output("#{bin}/ka --version")
+    assert_predicate bin/"keyanchor-unlock", :executable? if OS.mac?
   end
 end
