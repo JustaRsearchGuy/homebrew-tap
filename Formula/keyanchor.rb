@@ -1,8 +1,8 @@
 class Keyanchor < Formula
   desc "Bind your SSH identity key to a post-quantum key, anchored in Bitcoin"
   homepage "https://github.com/JustaRsearchGuy/keyanchor"
-  url "https://github.com/JustaRsearchGuy/keyanchor/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "c81ebe2bc94f91123c7e15d799165de8990e0f025a2003e1155338e459528b06"
+  url "https://github.com/JustaRsearchGuy/keyanchor/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "1b02e7461aec9cb62f1401119cd5bb2cf17c6f7908683be1ed25c28d1640b681"
   license "Apache-2.0"
 
   depends_on "python@3.13"
